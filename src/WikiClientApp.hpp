@@ -21,8 +21,10 @@ private:
     void setOnline(bool online);
     void handleOpen();
     void showAbout();
+    void checkConnectivity();
 
     static void onMenuOpen(Fl_Widget*, void* userdata);
+    static void onMenuCheckConnection(Fl_Widget*, void* userdata);
     static void onMenuAbout(Fl_Widget*, void* userdata);
     static void onMenuQuit(Fl_Widget*, void* userdata);
 
@@ -30,6 +32,8 @@ private:
     Fl_Menu_Bar* menu_bar_{nullptr};
     Fl_Box* status_bar_{nullptr};
     bool online_{true};
+    std::string current_site_;
+    std::string current_slug_;
 };
 
 } // namespace ffw

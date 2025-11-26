@@ -36,6 +36,7 @@ void WikiClientApp::initializeUI(int width, int height) {
 
     menu_bar_ = new Fl_Menu_Bar(0, 0, width, menu_height);
     menu_bar_->add("&File/&Open...", FL_COMMAND + 'o', &WikiClientApp::onMenuOpen, this);
+    menu_bar_->add("&File/&Check Connection", 0, &WikiClientApp::onMenuCheckConnection, this);
     menu_bar_->add("&File/&Quit", FL_COMMAND + 'q', &WikiClientApp::onMenuQuit, this);
     menu_bar_->add("&Help/&About", 0, &WikiClientApp::onMenuAbout, this);
 
@@ -63,8 +64,25 @@ void WikiClientApp::setOnline(bool online) {
 }
 
 void WikiClientApp::handleOpen() {
-    setStatusText("Open dialog not implemented yet");
-    logInfo("Open menu selected (stub)");
+    const char* site_input = fl_input("Site (e.g. http://localhost:3000):", current_site_.c_str());
+    if (!site_input) {
+        setStatusText("Open cancelled");
+        return;
+    }
+    const char* slug_input = fl_input("Page slug:", current_slug_.c_str());
+    if (!slug_input) {
+        setStatusText("Open cancelled");
+        return;
+    }
+
+    current_site_ = site_input;
+    current_slug_ = slug_input;
+
+    const std::string msg = "Requested open: " + current_site_ + " / " + current_slug_;
+    setStatusText(msg);
+    logInfo(msg);
+
+    // Placeholder for future fetch/render logic.
 }
 
 void WikiClientApp::showAbout() {
@@ -73,12 +91,29 @@ void WikiClientApp::showAbout() {
     fl_message("%s\nA desktop Federated Wiki client (prototype).", title);
 }
 
+void WikiClientApp::checkConnectivity() {
+    setStatusText("Checking connection...");
+    // TODO: replace with real HTTP connectivity test.
+    const bool reachable = true;
+    setOnline(reachable);
+    setStatusText(reachable ? "Online" : "Offline");
+    logInfo(reachable ? "Connectivity check: online" : "Connectivity check: offline");
+}
+
 void WikiClientApp::onMenuOpen(Fl_Widget*, void* userdata) {
     auto* app = static_cast<WikiClientApp*>(userdata);
     if (!app) {
         return;
     }
     app->handleOpen();
+}
+
+void WikiClientApp::onMenuCheckConnection(Fl_Widget*, void* userdata) {
+    auto* app = static_cast<WikiClientApp*>(userdata);
+    if (!app) {
+        return;
+    }
+    app->checkConnectivity();
 }
 
 void WikiClientApp::onMenuAbout(Fl_Widget*, void* userdata) {
