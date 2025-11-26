@@ -32,6 +32,7 @@ message(STATUS "FLTK ldflags:  ${FLTK_LDFLAGS_LIST}")
 
 add_executable(fltk-fedwiki-client
     src/main.cpp
+    src/WikiClientApp.cpp
 )
 
 # Apply the flags from fltk-config
